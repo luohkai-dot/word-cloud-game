@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>文字雲大作戰 ・ Word Cloud Game</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>☁️ 文字雲大作戰</h1>
+    <p class="sub">看文字雲，打字猜出藏起來的詞～越小聲的詞分數越高喔！</p>
+  </header>
+
+  <!-- 開始畫面 -->
+  <section id="startScreen" class="card">
+    <h2>選一個關卡</h2>
+    <div class="levels">
+      <button class="level-btn" data-level="0">🌈 日常生活的<br><small>30 詞・90 秒</small></button>
+      <button class="level-btn" data-level="1">🤖 AI・科技<br><small>35 詞・90 秒</small></button>
+      <button class="level-btn" data-level="2">📈 金融投資<br><small>35 詞・90 秒</small></button>
+    </div>
+    <input id="playerName" maxlength="12" placeholder="你的暱稱（上榜用）">
+  </section>
+
+  <!-- 遊戲畫面 -->
+  <section id="gameScreen" class="card hidden">
+    <div class="hud">
+      <div class="hud-item"><span class="hud-label">分數</span><span id="score" class="hud-value">0</span></div>
+      <div class="hud-item"><span class="hud-label">連擊</span><span id="streak" class="hud-value">×0</span></div>
+      <div class="hud-item"><span class="hud-label">已找到</span><span id="found" class="hud-value">0/0</span></div>
+      <div class="hud-item time"><span class="hud-label">剩餘</span><span id="time" class="hud-value">90</span></div>
+    </div>
+    <div class="timerbar"><div id="timerFill"></div></div>
+    <canvas id="cloud" width="900" height="520"></canvas>
+    <div class="guess-row">
+      <input id="guess" autocomplete="off" placeholder="輸入你看到的詞，按 Enter（打完自動確認）">
+      <button id="submitBtn">送出</button>
+    </div>
+    <p id="feedback" class="feedback">&nbsp;</p>
+  </section>
+
+  <!-- 結束畫面 -->
+  <section id="endScreen" class="card hidden">
+    <h2 id="endTitle">🎉 時間到！</h2>
+    <p class="final-score">最終分數：<span id="finalScore">0</span></p>
+    <p id="saveStatus" class="save-status"></p>
+    <div class="end-btns">
+      <button id="replayBtn" class="primary">再玩一次</button>
+      <button id="homeBtn">回主頁</button>
+    </div>
+  </section>
+
+  <!-- 排行榜 -->
+  <section id="boardSection" class="card">
+    <h2>🏆 名人堂 Top 10</h2>
+    <table id="board">
+      <thead><tr><th>#</th><th>暱稱</th><th>分數</th><th>關卡</th></tr></thead>
+      <tbody><tr><td colspan="4" class="muted">載入中…</td></tr></tbody>
+    </table>
+  </section>
+
+  <footer>By 凱凱 × 梅莉 ・ Firebase Firestore 排行榜 ・ GitHub Pages</footer>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

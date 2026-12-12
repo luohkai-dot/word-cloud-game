@@ -1,0 +1,98 @@
+:root {
+  --bg: #0f1422;
+  --card: #1a2136;
+  --ink: #e8ecf8;
+  --muted: #8b94ad;
+  --accent: #7c6cff;
+  --gold: #ffd166;
+  --green: #4ade80;
+  --red: #f87171;
+  --radius: 18px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Noto Sans TC', -apple-system, sans-serif;
+  background: radial-gradient(1200px 600px at 50% -100px, #232c4d 0%, var(--bg) 60%);
+  color: var(--ink);
+  min-height: 100vh;
+}
+.app { max-width: 980px; margin: 0 auto; padding: 24px 16px 48px; }
+header { text-align: center; margin-bottom: 20px; }
+h1 { font-size: 2rem; font-weight: 900; letter-spacing: 2px; }
+.sub { color: var(--muted); margin-top: 6px; font-size: .95rem; }
+.card {
+  background: var(--card);
+  border: 1px solid #2b3450;
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 18px;
+}
+.hidden { display: none !important; }
+h2 { font-size: 1.2rem; margin-bottom: 14px; }
+
+/* 關卡選擇 */
+.levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.level-btn {
+  background: #232c4d; color: var(--ink); border: 1px solid #384268;
+  border-radius: 14px; padding: 18px 10px; font-size: 1.05rem; font-weight: 700;
+  cursor: pointer; font-family: inherit; transition: all .15s;
+}
+.level-btn small { color: var(--muted); font-weight: 400; }
+.level-btn:hover { border-color: var(--accent); transform: translateY(-2px); }
+#playerName {
+  width: 100%; padding: 12px 14px; border-radius: 12px;
+  border: 1px solid #384268; background: #141a2c; color: var(--ink);
+  font-size: 1rem; font-family: inherit;
+}
+
+/* HUD */
+.hud { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.hud-item {
+  flex: 1; min-width: 80px; background: #141a2c; border-radius: 12px;
+  padding: 8px 12px; display: flex; flex-direction: column; align-items: center;
+}
+.hud-label { font-size: .72rem; color: var(--muted); }
+.hud-value { font-size: 1.3rem; font-weight: 900; }
+.hud-item.time .hud-value { color: var(--gold); }
+.timerbar { height: 6px; background: #141a2c; border-radius: 3px; overflow: hidden; margin-bottom: 12px; }
+#timerFill { height: 100%; width: 100%; background: linear-gradient(90deg, var(--accent), var(--gold)); transition: width 1s linear; }
+
+canvas { width: 100%; height: auto; display: block; border-radius: 12px; background: #12182a; }
+
+.guess-row { display: flex; gap: 10px; margin-top: 14px; }
+#guess {
+  flex: 1; padding: 13px 16px; border-radius: 12px; border: 1px solid #384268;
+  background: #141a2c; color: var(--ink); font-size: 1.05rem; font-family: inherit;
+}
+#guess.shake { animation: shake .3s; border-color: var(--red); }
+@keyframes shake { 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+#submitBtn {
+  padding: 0 22px; border-radius: 12px; border: none; background: var(--accent);
+  color: #fff; font-weight: 700; font-size: 1rem; cursor: pointer; font-family: inherit;
+}
+.feedback { min-height: 24px; margin-top: 10px; font-size: .95rem; color: var(--muted); }
+.feedback.good { color: var(--green); font-weight: 700; }
+.feedback.bad { color: var(--red); }
+
+/* 結束 */
+.final-score { font-size: 1.1rem; margin-bottom: 8px; }
+#finalScore { color: var(--gold); font-size: 2rem; font-weight: 900; }
+.save-status { color: var(--muted); font-size: .9rem; margin-bottom: 16px; min-height: 20px; }
+.end-btns { display: flex; gap: 10px; }
+.end-btns button { padding: 12px 24px; border-radius: 12px; border: 1px solid #384268; background: #232c4d; color: var(--ink); font-weight: 700; cursor: pointer; font-family: inherit; font-size: 1rem; }
+.end-btns .primary { background: var(--accent); border-color: var(--accent); }
+
+/* 排行榜 */
+#board { width: 100%; border-collapse: collapse; }
+#board th, #board td { padding: 9px 12px; text-align: left; font-size: .95rem; }
+#board th { color: var(--muted); font-weight: 400; border-bottom: 1px solid #2b3450; }
+#board tr:nth-child(1) td { color: var(--gold); font-weight: 900; }
+#board td:nth-child(3) { text-align: right; font-weight: 700; }
+.muted { color: var(--muted); }
+
+footer { text-align: center; color: #5a6480; font-size: .8rem; margin-top: 8px; }
+
+@media (max-width: 600px) {
+  h1 { font-size: 1.5rem; }
+  .hud-value { font-size: 1.1rem; }
+}
